@@ -1,0 +1,19 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-electron/
+
+# Local runtime & environment files
+.env
+.env.*
+data/
+*.tmp
+*.log
+npm-debug.log*
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

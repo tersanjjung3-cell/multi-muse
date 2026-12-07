@@ -1,0 +1,23 @@
+services:
+  multi-muse:
+    build: .
+    container_name: multi-muse
+    restart: unless-stopped
+    shm_size: '1gb'
+    environment:
+      - MULTI_MUSE_DATA_DIR=/data
+      - MULTI_MUSE_NO_SANDBOX=1
+      - MULTI_MUSE_DISABLE_GPU=1
+      - ENABLE_NOVNC=1
+      # Optional: set a VNC password for noVNC login screen
+      # - VNC_PASSWORD=ganti_password_kuat
+    ports:
+      # Mobile Web Companion (akses dari iPhone / browser lewat Tailscale atau LAN)
+      - '3847:3847'
+      # noVNC Web Desktop (akses UI Electron untuk login muse.ai)
+      - '127.0.0.1:6080:6080'
+    volumes:
+      - multi_muse_data:/data
+
+volumes:
+  multi_muse_data:
